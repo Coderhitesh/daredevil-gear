@@ -4,7 +4,7 @@ const path = require('path');
 const { setupDb, teardownDb, models } = require('../helpers');
 const { importProducts } = require('../../src/services/import/product-importer');
 
-const FILE = path.resolve(__dirname, '../../data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected.xlsx');
+const FILE = path.resolve(__dirname, '../../data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected1.xlsx');
 
 beforeAll(async () => setupDb('seed'));
 afterAll(teardownDb);

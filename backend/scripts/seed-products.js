@@ -15,7 +15,7 @@
 const path = require('path');
 const { run, args } = require('./lib/cli');
 
-const DEFAULT_FILE = path.resolve(__dirname, '../data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected.xlsx');
+const DEFAULT_FILE = path.resolve(__dirname, '../data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected1.xlsx');
 const REPORT_DIR = path.resolve(__dirname, '../reports');
 
 async function main(opts) {

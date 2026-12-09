@@ -1,6 +1,6 @@
 # Excel → database mapping
 
-Source: `backend/data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected.xlsx` (override with `--file=`).
+Source: `backend/data/DDG_WEBSITE_PRODUCT_DETAILS_Corrected1.xlsx` (override with `--file=`).
 Code: `backend/src/services/import/` — `excel-reader.js` (reads cells, formula results, `#REF!`), `product-parser.js` (normalises and validates, no DB access), `catalog-map.js` (departments, collections, brands), `product-importer.js` (idempotent upsert), `report-writer.js` (reports in `backend/reports/`).
 
 ```bash
