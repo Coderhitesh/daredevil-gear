@@ -12,6 +12,7 @@
     "test:unit": "jest --runInBand tests/unit",
     "seed:categories": "node scripts/seed-categories.js",
     "seed:products": "node scripts/seed-products.js",
+    "seed:consolidated": "node scripts/seed-consolidated.js",
     "seed:catalogue": "node scripts/seed-catalogue.js",
     "seed:catalogue:dry": "node scripts/seed-catalogue.js --dry-run",
     "seed:products:dry": "node scripts/seed-products.js --dry-run",
