@@ -1,6 +1,6 @@
 'use strict';
 
-const { Product, ProductVariant, Category, CatalogBlocklist, Order } = require('../models');
+const { Product, ProductVariant, Category, CatalogBlocklist } = require('../models');
 const { ApiError } = require('../utils/http');
 const { slugify, nameKey, sanitizeRich } = require('../utils/text');
 const compliance = require('./compliance.service');
@@ -191,14 +191,13 @@ async function legalReview(id, { status, notes, actor }) {
   return product;
 }
 
-/** Soft delete: products referenced by orders are archived, never removed. */
-async function remove(id, actor) {
+/** Permanently delete a product and its variants. Orders keep immutable item snapshots. */
+async function remove(id) {
   const product = await Product.findById(id);
   if (!product) throw ApiError.notFound('Product not found');
-  const referenced = await Order.exists({ 'items.product': product._id });
-  if (referenced || product.status !== PS.DRAFT) return setStatus(id, PS.ARCHIVED, { note: 'Archived instead of deleted', actor });
   await ProductVariant.deleteMany({ product: product._id });
   await product.deleteOne();
+  await catalog.refreshCategoryCounts();
   return null;
 }
 

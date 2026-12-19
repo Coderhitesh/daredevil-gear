@@ -29,8 +29,8 @@ export default function StatusPanel({ product }) {
   const legal = useAction((body) => api(`/products/${product._id}/legal-review`, { method: 'POST', body }), { success: 'Legal review recorded', onSuccess: (p) => (setProduct(p), setDialog(null)) });
   const remove = useAction(() => api(`/products/${product._id}`, { method: 'DELETE' }), {
     invalidate: ['/products', 'products-summary'],
-    success: (d) => (d.archived ? 'Product archived (it has order history)' : 'Product deleted'),
-    onSuccess: (d) => (d.archived ? qc.invalidateQueries({ queryKey: ['product', product._id] }) : router.replace('/products')),
+    success: 'Product permanently deleted',
+    onSuccess: () => router.replace('/products'),
   });
 
   const open = (product.flags || []).filter((f) => !f.resolvedAt);
@@ -193,8 +193,8 @@ export default function StatusPanel({ product }) {
         <p className="text-sm">Edit the text first if the claim is wrong. Only resolve without editing if you hold evidence (for example a verified lab certificate) — your note is recorded with your name.</p>
       </Confirm>
       <LegalDialog open={dialog?.kind === 'legal'} onClose={() => setDialog(null)} busy={legal.isPending} onSubmit={(b) => legal.mutate(b)} current={lr} />
-      <Confirm open={dialog?.kind === 'delete'} onClose={() => setDialog(null)} title="Delete this product?" tone="danger" confirmLabel="Delete" busy={remove.isPending} onConfirm={() => remove.mutate()}>
-        <p>Products that appear in any order are archived instead of deleted so invoices and order history stay intact.</p>
+      <Confirm open={dialog?.kind === 'delete'} onClose={() => setDialog(null)} title="Delete this product permanently?" tone="danger" confirmLabel="Delete permanently" busy={remove.isPending} onConfirm={() => remove.mutate()}>
+        <p>This will permanently delete the product and its variants. This action cannot be undone. Past orders keep their saved item snapshots.</p>
       </Confirm>
     </aside>
   );
