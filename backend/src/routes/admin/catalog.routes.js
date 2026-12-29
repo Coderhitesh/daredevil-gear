@@ -42,7 +42,7 @@ const productBody = z.object({
     .object({
       priceInclusive: paise.refine((v) => v > 0, 'Price must be greater than zero'),
       gstRule: z.enum(['fixed', 'apparel_threshold']).default('fixed'),
-      gstRate: z.coerce.number().refine((v) => [0, 5, 12, 18, 28, 40].includes(v), 'Invalid GST rate'),
+      gstRate: z.coerce.number().refine((v) => [0, 5, 12, 18, 28, 40].includes(v), 'Invalid GST rate').optional(),
       sale: z
         .object({
           active: z.boolean(),
@@ -54,6 +54,12 @@ const productBody = z.object({
         })
         .optional(),
     })
+    .superRefine((p, ctx) => {
+      if (p.gstRule !== 'apparel_threshold' && p.gstRate === undefined) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['gstRate'], message: 'Invalid GST rate' });
+      }
+    })
+    .transform((p) => (p.gstRule === 'apparel_threshold' && p.gstRate === undefined ? { ...p, gstRate: Math.round((p.priceInclusive * 100) / 105) <= 250000 ? 5 : 18 } : p))
     .optional(),
   hsnCode: z.string().trim().regex(/^\d{4,8}$/, 'HSN must be 4–8 digits').optional().or(z.literal('')),
   hsnVerified: z.boolean().optional(),
